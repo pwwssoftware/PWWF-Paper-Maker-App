@@ -41,13 +41,13 @@ let LOGO="";
 const DEFLOGO=LOGO;let B={};try{B=JSON.parse(localStorage.pwwf_brand||'{}')}catch(e){}
 const brand=(k,u)=>String((u?B[k+'En']||B[k+'Ur']:B[k+'Ur']||B[k+'En'])||'');if(B.logo)LOGO=B.logo;
 const o=(u,e)=>u.split('|').map((x,i)=>[x,e.split('|')[i]]);
-const lists={exam:o('سالانہ امتحان|مڈ ٹرم امتحان','Annual Examination|Mid-Term Examination'),
+const lists={exam:o('سالانہ امتحان|مڈ ٹرم امتحان','Annual Examination|Mid-Term Examination').concat([['خالی','Blank']]),
 cls:o('کے جی|اول|دوم|سوم|چہارم|پنجم|ششم|ہفتم|ہشتم','KG|One|Two|Three|Four|Five|Six|Seven|Eight'),
 sub:o('اردو|انگلش|ریاضی|سائنس|واقفیت عامہ|معاشرتی علوم|تاریخ / جغرافیہ|اسلامیات|اخلاقیات|عربی|ترجمۃ القرآن|ناظرہ قرآن|کمپیوٹر سائنس|ہوم اکنامکس / زراعت|اسلامیات / اخلاقیات|ہوم اکنامکس / زراعت (پریکٹیکل)|جنرل سائنس','Urdu|English|Maths|Science|G.K.|Social Studies|Geography / History|Islamiat|Ethics|Arabic|Tarjuma-tul-Quran|Nazra Quran|Computer Science|Home Economics / Agriculture|Islamiat / Ethics|Practical Home Economics / Agriculture|General Science'),
 t1:o('15 منٹ|20 منٹ|30 منٹ|45 منٹ','15 minutes|20 minutes|30 minutes|45 minutes'),
 t2:o('1 گھنٹہ 30 منٹ|1 گھنٹہ 45 منٹ|2 گھنٹے|2 گھنٹے 15 منٹ','1 hour 30 minutes|1 hour 45 minutes|2 hours|2 hours 15 minutes')};
 const names={lang:'Paper language',exam:'Exam',year:'Year',cls:'Class',sub:'Subject',t1:'Objective time',t2:'Subjective time',mcq:'Number of MCQs',opt:'Options per MCQ',mm:'Marks per MCQ',fill:'Fill in the blanks',tf:'True / False',sq:'Number of short questions',sl:'Lines for each (default)',sm:'Marks for each (default)',lq:'Number of long questions',ll:'Lines for each (default)',lm:'Marks for each (default)',nz:'Nazra Quran questions',nm:'Marks per Nazra question',nx:'Non-Muslim questions',xm:'Marks per non-Muslim question',nzt:'Nazra time',pr:'Practical questions',pm:'Marks per practical question',prt:'Practical time',ins:'Instructions before Q.1'};
-const def={lang:0,exam:0,year:2027,cls:6,sub:0,t1:0,t2:0,mcq:30,opt:4,mm:1,fill:0,tf:0,sq:15,sl:0,sm:2,lq:4,ll:0,lm:10,nz:0,nm:10,nx:0,xm:10,nzt:2,pr:0,pm:10,prt:2,ins:0};
+const def={lang:0,exam:2,year:2027,cls:6,sub:0,t1:0,t2:0,mcq:30,opt:4,mm:1,fill:0,tf:0,sq:15,sl:0,sm:2,lq:4,ll:0,lm:10,nz:0,nm:10,nx:0,xm:10,nzt:2,pr:0,pm:10,prt:2,ins:0};
 let S={};try{S=JSON.parse(localStorage.pwwf||'{}')}catch(e){}
 const keep=()=>{try{localStorage.pwwf=JSON.stringify(S)}catch(e){}};
 const V=k=>S[k]??def[k];
@@ -70,7 +70,7 @@ const F=(k,p)=>`<span contenteditable data-k="${u}${k}" data-p="${p||t('یہاں
 const pt=(u?12:16),lh=pt*1.2*(+V('cls')>=6&&+V('cls')<9?1:1.5);
 const L=(c,gap,cls='')=>c?`<table class="ans ${cls}">${`<tr><td style="height:${gap||lh}pt;font-size:2pt">&nbsp;</td></tr>`.repeat(c)}</table>`:'';
 const m1=n('mcq')*n('mm'),obj=m1+n('fill')+n('tf'),subj=sum('s')+sum('l');
-const head=(part,time,total)=>`<table class="hd"><tr><td width="84">${LOGO?`<img src="${LOGO}" width="80" height="80">`:''}</td><td class="c"><div class="t1">${esc(brand('school',u))}</div>${brand('city',u)?`<div class="t2">${esc(brand('city',u))}</div>`:''}<div class="t2">${lists.exam[V('exam')][u]} ${esc(V('year'))}</div><div class="t3">${part}</div></td><td width="84"></td></tr></table>
+const head=(part,time,total)=>`<table class="hd"><tr><td width="84">${LOGO?`<img src="${LOGO}" width="80" height="80">`:''}</td><td class="c"><div class="t1">${esc(brand('school',u))}</div>${brand('city',u)?`<div class="t2">${esc(brand('city',u))}</div>`:''}${+V('exam')<2?`<div class="t2">${lists.exam[V('exam')][u]} ${esc(V('year'))}</div>`:''}<div class="t3">${part}</div></td><td width="84"></td></tr></table>
 <table><tr><td width="38%"><b>${t('مضمون','Subject')}:</b> ${lists.sub[V('sub')][u]}</td><td width="24%" class="c"><b>${t('کل نمبر','Total Marks')}:</b> ${total}</td><td width="38%" align="${t('left','right')}"><b>${t('وقت','Time')}:</b> ${time}</td></tr></table>
 <table class="st" width="100%"><tr><td width="1%">${t('نام طالب علم','Student Name')}:</td><td class="u" width="55%">&nbsp;</td><td width="1%">${t('جماعت','Class')}:</td><td class="u" width="1%">${lists.cls[V('cls')][u]}</td><td width="1%">${t('سیکشن','Section')}:</td><td class="u" width="6%">&nbsp;</td><td width="1%">${t('رول نمبر','Roll No')}:</td><td class="u" width="9%">&nbsp;</td></tr></table>`;
 let q=0;const parts=[];const R=(a,m)=>`<table><tr><td>${a}</td><td width="1%" align="${t('left','right')}" style="white-space:nowrap">(${m})</td></tr></table>`;
